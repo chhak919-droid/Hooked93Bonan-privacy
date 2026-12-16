@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hooked on Bonanza — Privacy &amp; Support</title>
+<meta name="claude:search" content="One-page privacy policy and support site for Hooked on Bonanza, an offline fishing adventure game for iPhone. Shows app screens, what the game does, a Data Not Collected privacy policy covering optional camera and photo access, and a support contact. Dark green forest-themed landing page with drifting leaves.">
+<meta name="description" content="Hooked on Bonanza is an offline fishing adventure for iPhone. No account, no ads, no tracking — everything stays on your device.">
+<link rel="icon" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>
+  :root{
+    --ink:#061410;--deep:#0a2019;--pine:#123428;--panel:#14392c;
+    --cream:#f4f1e4;--soft:#b6c7b4;--reed:#8fcb6e;--moss:#4e9b53;
+    --amber:#f6c344;--rust:#e4713f;--line:rgba(143,203,110,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  html{scroll-behavior:smooth}
+  body{font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,sans-serif;
+       color:var(--cream);background:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.2px;line-height:1.15}
+  a{color:var(--reed)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:linear-gradient(180deg,#154034 0%,var(--deep) 46%,var(--ink) 100%)}
+  .bg::after{content:"";position:absolute;inset:0;
+      background:radial-gradient(760px 420px at 78% -6%,rgba(143,203,110,.20),transparent 62%),
+                 radial-gradient(620px 380px at 6% 104%,rgba(79,180,180,.12),transparent 60%)}
+  .leaves{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .leaf{position:absolute;width:13px;height:13px;border-radius:60% 0 60% 0;background:rgba(143,203,110,.16);
+        animation:fall linear infinite}
+  @keyframes fall{0%{transform:translateY(-8vh) rotate(0)}100%{transform:translateY(112vh) rotate(420deg)}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="leaves" id="leaves"></div>
+
+<style>
+  header{position:relative;z-index:2;padding:22px 0}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}
+  .brand img{width:42px;height:42px;border-radius:12px;border:1px solid var(--line)}
+  .brand b{font-family:Georgia,serif;font-size:17px;font-weight:600}
+  .links a{color:var(--soft);text-decoration:none;font-size:14px;margin-left:20px;transition:color .2s}
+  .links a:hover{color:var(--reed)}
+  @media (max-width:640px){.links a{margin-left:12px;font-size:13px}}
+</style>
+<header class="wrap">
+  <nav>
+    <a class="brand" href="#top"><img src="assets/icon-180.png" alt=""><b>Hooked on Bonanza</b></a>
+    <div class="links"><a href="#features">The game</a><a href="#privacy">Privacy</a><a href="#support">Support</a></div>
+  </nav>
+</header>
+
+<style>
+  .hero{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:46px 0 24px}
+  .tag{display:inline-block;font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--amber);
+       border:1px solid var(--line);border-radius:999px;padding:6px 13px;margin-bottom:18px}
+  .hero h1{font-size:clamp(34px,5.4vw,56px);margin-bottom:16px}
+  .hero h1 em{font-style:normal;color:var(--reed)}
+  .hero p{color:var(--soft);font-size:17px;max-width:46ch}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 21px;border-radius:999px;
+       text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s}
+  .btn.p{background:linear-gradient(135deg,var(--amber),var(--rust));color:#241403;
+         box-shadow:0 12px 30px rgba(246,195,68,.22)}
+  .btn.g{border:1px solid var(--line);color:var(--cream)}
+  .btn:hover{transform:translateY(-2px)}
+  .shots{position:relative;height:520px}
+  .shot{position:absolute;width:214px;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+        box-shadow:0 26px 54px rgba(0,0,0,.55);opacity:0;transform:translateY(26px)}
+  .shot img{display:block;width:100%}
+  .shots.in .shot{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+  .shots.in .s1{transition-delay:.05s}.shots.in .s2{transition-delay:.18s}.shots.in .s3{transition-delay:.31s}
+  .s1{left:0;top:58px;transform:translateY(26px) rotate(-6deg)}
+  .shots.in .s1{transform:rotate(-6deg);animation:bob 7s ease-in-out 1s infinite}
+  .s2{left:31%;top:0;z-index:2}
+  .shots.in .s2{animation:bob 8s ease-in-out 1.4s infinite}
+  .s3{left:62%;top:74px;transform:translateY(26px) rotate(6deg)}
+  .shots.in .s3{transform:rotate(6deg);animation:bob 7.5s ease-in-out 1.8s infinite}
+  @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-11px}}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:26px}
+    .shots{height:420px}.shot{width:168px}
+  }
+</style>
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <span class="tag">Fishing adventure · iPhone</span>
+      <h1>A quiet water, and <em>whatever is in it.</em></h1>
+      <p>Cast, watch the float, set the hook, and fight whatever took the bait. Five waters, forty-three species, a journal that fills page by page — and a Lakes room where you just sit and listen.</p>
+      <div class="cta">
+        <a class="btn p" href="#privacy">Privacy policy</a>
+        <a class="btn g" href="#support">Support</a>
+      </div>
+    </div>
+    <div class="shots" id="shots">
+      <div class="shot s1"><img src="assets/screen-5.jpg" alt="Fishing from the dock" loading="lazy"></div>
+      <div class="shot s2"><img src="assets/screen-1.jpg" alt="The map of waters" loading="lazy"></div>
+      <div class="shot s3"><img src="assets/screen-6.jpg" alt="A landed bluegill" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+
+<style>
+  section.block{position:relative;z-index:2;padding:48px 0}
+  .h2{font-size:30px;margin-bottom:8px}
+  .sub{color:var(--soft);margin-bottom:26px;max-width:62ch}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+  .card{background:linear-gradient(180deg,rgba(24,62,48,.92),rgba(14,42,32,.86));border:1px solid var(--line);
+        border-radius:22px;padding:21px;opacity:0;transform:translateY(18px);
+        transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+  .card.in{opacity:1;transform:none}
+  .card .ic{width:40px;height:40px;border-radius:12px;background:rgba(143,203,110,.14);display:grid;place-items:center;
+            margin-bottom:13px;font-size:19px}
+  .card h3{font-size:18px;margin-bottom:6px}
+  .card p{color:var(--soft);font-size:14.5px}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="block wrap" id="features">
+  <h2 class="h2">What you do</h2>
+  <p class="sub">Everything is bundled in the app and runs offline.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🪝</div><h3>Cast and fight</h3><p>The float dips and you have about a second. After that it is tension against progress — hold to reel, release to let it tire.</p></div>
+    <div class="card"><div class="ic">🗺️</div><h3>Five waters</h3><p>A forest hollow, a coral shallows, a mountain tarn, a misty fen and a frozen lake, each unlocked by what you have landed.</p></div>
+    <div class="card"><div class="ic">📖</div><h3>A journal</h3><p>Forty-three species, each with a page, a personal best and a line of lore. Story pages arrive as you go.</p></div>
+    <div class="card"><div class="ic">🎣</div><h3>Rods and bait</h3><p>Line strength, reel power and luck. Better bait brings faster bites and better odds on the rare ones.</p></div>
+    <div class="card"><div class="ic">🌊</div><h3>Lakes</h3><p>Real water on screen, real sound in your ears. Pick a stream, a distant river, a lake at dusk or wind in the reeds, and stay a while.</p></div>
+    <div class="card"><div class="ic">📷</div><h3>Trophy photos</h3><p>Put your catch card over a photo you take or pick, then save it or send it to a friend.</p></div>
+  </div>
+</section>
+
+<style>
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gal img{width:100%;border-radius:20px;border:1px solid rgba(255,255,255,.1);
+           box-shadow:0 16px 38px rgba(0,0,0,.5);transition:transform .3s}
+  .gal img:hover{transform:translateY(-6px) scale(1.015)}
+  @media (max-width:860px){.gal{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="block wrap">
+  <h2 class="h2">Screens</h2>
+  <p class="sub">Straight from the app.</p>
+  <div class="gal">
+    <img src="assets/screen-2.jpg" alt="Onboarding" loading="lazy">
+    <img src="assets/screen-3.jpg" alt="Lakes" loading="lazy">
+    <img src="assets/screen-4.jpg" alt="Journal" loading="lazy">
+    <img src="assets/screen-7.jpg" alt="Story journal" loading="lazy">
+    <img src="assets/screen-1.jpg" alt="Map of waters" loading="lazy">
+    <img src="assets/screen-5.jpg" alt="Fishing" loading="lazy">
+    <img src="assets/screen-6.jpg" alt="Catch card" loading="lazy">
+    <img src="assets/screen-8.jpg" alt="Lake with sound" loading="lazy">
+  </div>
+</section>
+
+<style>
+  .policy{background:rgba(10,32,25,.82);border:1px solid var(--line);border-radius:26px;padding:32px}
+  .policy h3{font-size:17px;color:var(--reed);margin:24px 0 8px}
+  .policy h3:first-of-type{margin-top:0}
+  .policy p,.policy li{color:#d6e0d2;font-size:15px}
+  .policy ul{padding-left:20px;margin-top:4px}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:rgba(143,203,110,.13);border:1px solid var(--line);
+         color:var(--reed);padding:9px 15px;border-radius:999px;font-size:13.5px;font-weight:600;margin-bottom:20px}
+  .badge span{width:8px;height:8px;border-radius:50%;background:var(--reed);box-shadow:0 0 0 4px rgba(143,203,110,.18)}
+  @media (max-width:640px){.policy{padding:24px 20px}}
+</style>
+<section class="block wrap" id="privacy">
+  <h2 class="h2">Privacy policy</h2>
+  <p class="sub">Last updated 16 December 2026</p>
+  <div class="policy">
+    <span class="badge"><span></span>Data Not Collected</span>
+
+    <h3>The short version</h3>
+    <p>Hooked on Bonanza collects nothing. There is no account, no sign-in and no server. The app makes no network requests at all and works fully offline. Everything you do stays on your iPhone.</p>
+
+    <h3>What is stored on your device</h3>
+    <ul>
+      <li>Your catches, species discovered, coins, rods and bait.</li>
+      <li>Journal and story progress, and which waters you have unlocked.</li>
+      <li>The angler name you type, and your sound volume preference.</li>
+    </ul>
+    <p>This is written to the app's own storage on the device. Deleting the app removes it, and "Erase everything" in the Angler tab clears it at any time.</p>
+
+    <h3>Camera and photo library</h3>
+    <p>Both are optional and only used for trophy cards. The camera opens when you choose to take a photo for a catch card; the photo library opens when you pick a picture instead, and is written to only when you tap "Save to Photos". Photos are never uploaded or sent anywhere — the finished card is composed on the device and stays there unless you share it yourself through the iOS share sheet. The game is fully playable if you decline both.</p>
+
+    <h3>What the app does not do</h3>
+    <ul>
+      <li>No analytics, advertising or tracking SDKs, and no third-party code of any kind.</li>
+      <li>No network requests, so nothing is transmitted or received.</li>
+      <li>No purchases, subscriptions or real-money features.</li>
+      <li>No access to contacts, location, microphone or health data.</li>
+      <li>No gambling, betting or wagering. Coins are an in-game currency earned by playing, worth nothing outside the app and impossible to buy.</li>
+    </ul>
+
+    <h3>Children</h3>
+    <p>The app knowingly collects no information from anyone, children included, because it collects none at all.</p>
+
+    <h3>Places and species</h3>
+    <p>The waters, fish and characters in the game are invented for it. The app is not affiliated with, endorsed by or connected to any real place, company or brand.</p>
+
+    <h3>Changes</h3>
+    <p>If a future version ever stores or sends something new, this page is updated and the date above changes with it.</p>
+  </div>
+</section>
+
+<style>
+  .sup{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .sup .card{opacity:1;transform:none}
+  @media (max-width:860px){.sup{grid-template-columns:1fr}}
+  footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:30px;padding:26px 0 46px;color:var(--soft);font-size:13px}
+  footer .row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+</style>
+<section class="block wrap" id="support">
+  <h2 class="h2">Support</h2>
+  <p class="sub">Questions, bugs, a fish that got away unfairly — one address.</p>
+  <div class="sup">
+    <div class="card"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:chhak0919@icloud.com">chhak0919@icloud.com</a><br>Usually answered within two days.</p></div>
+    <div class="card"><div class="ic">↻</div><h3>Start over</h3><p>Angler tab → Erase everything. It clears every catch, coin and journal page on this device and cannot be undone.</p></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="row">
+    <span>© 2026 Hooked on Bonanza. All screens are from the app.</span>
+    <span><a href="#privacy">Privacy</a> · <a href="#support">Support</a></span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var box=document.getElementById('leaves');
+    for(var i=0;i<14;i++){
+      var l=document.createElement('div');
+      l.className='leaf';
+      l.style.left=(Math.random()*100)+'vw';
+      l.style.animationDuration=(13+Math.random()*16)+'s';
+      l.style.animationDelay=(-Math.random()*22)+'s';
+      l.style.opacity=(0.25+Math.random()*0.5);
+      l.style.transform='scale('+(0.6+Math.random())+')';
+      box.appendChild(l);
+    }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.14});
+    document.querySelectorAll('.card').forEach(function(c,i){ c.style.transitionDelay=((i%6)*70)+'ms'; io.observe(c); });
+    requestAnimationFrame(function(){ setTimeout(function(){ document.getElementById('shots').classList.add('in'); },120); });
+  })();
+</script>
+</body>
+</html>
